@@ -5,6 +5,10 @@
   font-family: 'Main';
 }
 
+body {
+  line-height: calc(24 / 16); 
+}
+
 .center {
   @apply flex items-center justify-center;
 }
@@ -13,8 +17,51 @@
   @apply cursor-pointer hover:scale-103 active:scale-95 transition-transform duration-200 ease-in-out;
 }
 
+input[type="number"] {
+  -moz-appearance: textfield; /* Firefox */
+  -webkit-appearance: none; /* Safari, Chrome */
+  appearance: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+
 body {
   /* @apply bg-gradient-to-br from-gray-900 to-slate-800 text-white; */
   @apply bg-gradient-to-br from-[#00071d] to-[#123451] text-white;
   font-family: 'Main', sans-serif;
+}
+
+@media screen and (max-width: 640px) {
+  html {
+    font-size: 12px; 
+  }
+}
+
+@media screen and (max-width: 768px) {
+  html {
+    font-size: 14px; 
+  }
+}
+
+@media screen and (min-width: 769px) {
+  html {
+    font-size: 18px; 
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  html {
+    font-size: 20px; 
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  html {
+    font-size: 22px; 
+  }
 }
