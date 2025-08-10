@@ -19,7 +19,7 @@ export default function Button(props: ButtonProps) {
             case 'danger':
                 return 'bg-error text-white hover:bg-error-light';
             case 'ghost':
-                return 'bg-transparent text-blue-500 hover:brightness-75';
+                return 'bg-transparent text-white hover:brightness-75 border border-white';
             case 'basic':
                 return 'bg-gray-100 text-gray-800 hover:bg-gray-200';
             case 'disabled':
