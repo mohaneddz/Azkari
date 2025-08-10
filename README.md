@@ -48,25 +48,19 @@ A lightweight, highly customizable desktop app that occasionally displays Azkar 
 
 <br>
 
-<img src="screenshots/main.png" alt="Home Screen" width="70%"/>
-
-**Home Screen:** The main interface of the app, providing access to key features.
-
-<br>
-
-<img src="screenshots/about.png" alt="About Screen" width="70%"/>
+<img src="screenshots/about.png" alt="About Screen" width="50%"/>
 
 **About Screen:** Provides information about the app's purpose and creation.
 
 <br>
 
-<img src="screenshots/settings.png" alt="Settings Screen" width="70%"/>
+<img src="screenshots/settings.png" alt="Settings Screen" width="50%"/>
 
 **Settings Screen:** Allows customization of timing, display locations, durations, and startup options.
 
 <br>
 
-<img src="screenshots/home.png" alt="Home Screen" width="70%"/>
+<img src="screenshots/main.png" alt="Home Screen" width="50%"/>
 
 **Home Screen:** The central hub for navigating the app's features.
 
