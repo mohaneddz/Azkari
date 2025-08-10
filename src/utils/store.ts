@@ -2,8 +2,25 @@ import { load, Store } from '@tauri-apps/plugin-store';
 
 let store: Store;
 
+const defaultValues = {
+	autostart: false,
+	location: 'top-right',
+	duration: 10,
+	delay: 45,
+	enabled: true,
+};
+
 export const initStore = async (filename = 'store.json') => {
 	store = await load(filename, { autoSave: true });
+
+	// Ensure default values are applied for missing keys
+	for (const [key, value] of Object.entries(defaultValues)) {
+		const existingValue = await store.get(key);
+		if (existingValue === null || existingValue === undefined) {
+			await store.set(key, value);
+		}
+	}
+
 	return store;
 };
 
