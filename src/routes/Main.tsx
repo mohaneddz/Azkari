@@ -1,21 +1,29 @@
+import { createSignal, onMount } from "solid-js";
 import Button from "@/components/Button";
 
 import Star from "lucide-solid/icons/star";
 import Cog from "lucide-solid/icons/cog";
 import Info from "lucide-solid/icons/info";
-// import AppWindow from "lucide-solid/icons/app-window";
-// import File from "lucide-solid/icons/file";
 
-// import { readZikr } from "@/utils/zikrUtils";
 import useMain from "@/hooks/useMain";
 
 export default function Main() {
   const { enabled, ToggleEnabled, handleSettingsClick, handleAboutClick } = useMain();
 
+  const [visible, setVisible] = createSignal(false);
+
+  onMount(() => {
+    setTimeout(() => setVisible(true), 50);
+  });
 
   return (
-    <section class="flex flex-col items-center justify-around h-full w-full max-w-40 my-4">
-
+    <section
+      class="flex flex-col items-center justify-around h-full w-full max-w-40 my-4"
+      style={{
+        opacity: visible() ? 1 : 0,
+        transition: "opacity 0.6s ease-in-out",
+      }}
+    >
       <h1 class="text-7xl font-bold">Azkari</h1>
 
       <div class="mt-4 flex flex-col gap-2 w-full">
@@ -34,7 +42,6 @@ export default function Main() {
       </div>
 
       <div />
-
     </section>
   );
 }
