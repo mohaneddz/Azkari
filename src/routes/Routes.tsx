@@ -10,7 +10,6 @@ export const routes = [
       { path: "/notification", component: lazy(() => import("@/routes/Notification")) },
       { path: "/about", component: lazy(() => import("@/routes/About")) },
       { path: "/settings", component: lazy(() => import("@/routes/Settings")) },
-      { path: "*", component: lazy(() => import("@/routes/NotFound")) },
     ]
   }
 ];

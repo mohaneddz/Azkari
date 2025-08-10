@@ -37,11 +37,12 @@ export default function Titlebar() {
 
     await listen('tauri://maximize', () => setIsMaximized(true));
     await listen('tauri://unmaximize', () => setIsMaximized(false));
-    // minimize to tray on any minimize event
-    await listen('tauri://minimize', async () => {
+
+    // Start minimized to the taskbar (do not hide to tray)
+    if (windowLabel === 'main') {
+      await appWindow.setSkipTaskbar(false);
       await appWindow.hide();
-      await appWindow.setSkipTaskbar(true);
-    });
+    }
 
     await listen('tauri://resize', async () => {
       const max = await appWindow.isMaximized();
@@ -63,7 +64,7 @@ export default function Titlebar() {
         <Show when={!isFullscreen()}>
           <button
             onClick={async () => {
-              // minimize to tray
+              // minimize to tray via button
               await appWindow.hide();
               await appWindow.setSkipTaskbar(true);
             }}

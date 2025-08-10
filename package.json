@@ -25,6 +25,7 @@
     "@tauri-apps/plugin-stronghold": "~2.3.0",
     "lucide-solid": "^0.537.0",
     "solid-js": "^1.9.3",
+    "solid-transition-group": "^0.3.0",
     "tailwindcss": "^4.1.11"
   },
   "devDependencies": {

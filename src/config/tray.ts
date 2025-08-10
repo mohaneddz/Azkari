@@ -20,6 +20,8 @@ export async function initTray() {
           action: async () => {
             await appWindow.show();
             await appWindow.setSkipTaskbar(false);
+            try { await appWindow.unminimize(); } catch {}
+            try { await appWindow.setFocus(); } catch {}
           },
         },
         {
@@ -32,17 +34,27 @@ export async function initTray() {
       ],
     });
 
-    const icon = (await defaultWindowIcon()) ?? undefined; // fix TS: null -> undefined
+    const icon = (await defaultWindowIcon()) ?? undefined; 
 
     trayRef = await TrayIcon.new({
-      tooltip: 'Your AllNighter Companion!',
+      tooltip: 'Your reminder of Allah!',
       menu,
       menuOnLeftClick: false,
       icon,
       action(event) {
         if (event.type === 'Click' && event.button === 'Left') {
-          appWindow.show();
-          appWindow.setSkipTaskbar(false);
+          void (async () => {
+            const visible = await appWindow.isVisible();
+            if (visible) {
+              await appWindow.hide();
+              await appWindow.setSkipTaskbar(true);
+            } else {
+              await appWindow.show();
+              await appWindow.setSkipTaskbar(false);
+              try { await appWindow.unminimize(); } catch {}
+              try { await appWindow.setFocus(); } catch {}
+            }
+          })();
         }
       },
     });

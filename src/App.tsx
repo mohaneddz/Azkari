@@ -1,73 +1,69 @@
 import { Router, Route } from "@solidjs/router";
-import { onCleanup, onMount, createSignal, createEffect } from "solid-js";
+import { onCleanup, onMount, createSignal } from "solid-js";
+import { listen } from "@tauri-apps/api/event";
 
 import Titlebar from "@/layout/Titlebar";
 import { routes } from "@/routes/Routes";
-import { subscribeTimer, resetGlobalTimer } from "@/utils/globalTimer";
 import { getStoreValue } from "@/utils/store";
 import { createWindowAtStoredLocation } from "@/utils/windowUtils";
 import { pickRandomZikr, readZikr } from "@/utils/zikrUtils";
 
 function App() {
-  const [elapsed, setElapsed] = createSignal(0);
   const [delay, setDelay] = createSignal(0);
   const [enabled, setEnabled] = createSignal(false);
+  const [counter, setCounter] = createSignal(0);
+  let isOpening = false;
 
   const newWindow = async () => {
     try {
       const azkar = await readZikr();
       const text = pickRandomZikr(azkar);
-      const linesCount = Math.ceil(text.length / 30);
-      const lineHeight = 24;
-      const padding = 50;
-      const height = Math.max(140, linesCount * lineHeight + padding);
+      const height = Math.max(140, Math.ceil(text.length / 30) * 24 + 50);
       await createWindowAtStoredLocation(text, height);
-      lastFired = 0;
-    } catch (err) {
-      console.error("Failed to read zikr:", err);
+    } catch {
       await createWindowAtStoredLocation("", 140);
-      lastFired = 0;
     }
   };
 
-  onMount(() => {
-    const unsubscribe = subscribeTimer((secs) => setElapsed(secs));
-    getStoreValue("delay").then(setDelay);
-    getStoreValue("enabled").then(setEnabled);
-    // console.log("App mounted :", elapsed(), delay(), enabled());
-    onCleanup(() => unsubscribe());
-  });
+  onMount(async () => {
+    // Listen for backend "time-tick" events
+    const unlisten = await listen<number>("time-tick", (event) => {
+      console.log("tick", event.payload);
+      if (!enabled()) return;
 
-  // Trigger a new window whenever the elapsed time reaches the configured delay.
-  // Repeats every `delay` seconds without resetting the global timer.
-  let lastFired = 0;
-  createEffect(() => {
-    const sec = elapsed();
+      setCounter((c) => {
+        const next = c + 1;
+        console.log("Counter:", next);
+        if (next >= delay() && !isOpening) {
+          isOpening = true;
+          newWindow().finally(() => (isOpening = false));
+          return 0; // reset after firing
+        }
+        return next;
+      });
+    });
 
-    // refresh settings every 60 seconds based on elapsed time
-    if (sec % 60 === 0) {
-      getStoreValue("delay").then(setDelay);
-      getStoreValue("enabled").then(setEnabled);
-    }
+    // Load stored settings
+    Promise.all([getStoreValue("delay"), getStoreValue("enabled")]).then(
+      ([d, en]) => {
+        setDelay(Number(d) || 0);
+        setEnabled(Boolean(en));
+      }
+    );
 
-    const d = Number(delay()) * 60;
-    if (!Number.isFinite(d) || d <= 0) return;
-    if (sec - lastFired >= d) {
-      enabled() && newWindow();
-      lastFired = sec;
-      resetGlobalTimer();
-    }
+    // Clean up on component unmount
+    onCleanup(() => unlisten());
   });
 
   return (
     <Router
       root={(props) => (
-        <section class="h-screen w-screen overflow-hidden flex flex-col">
+        <section class="h-screen w-screen flex flex-col">
           <Titlebar />
           <div class="flex-1 flex">{props.children}</div>
-          <div class="fixed bottom-2 right-4 text-xs text-white/60 px-2 py-1">Uptime: {elapsed()} / {delay() * 60} (s)</div>
         </section>
-      )}>
+      )}
+    >
       {routes.map(({ path, component: C, children }) => (
         <Route path={path} component={C}>
           {children?.map(({ path, component }) => (
