@@ -36,7 +36,7 @@ export default function Notification() {
 
 
   return (
-    <div id="notification-container" class="fixed z-2000 px-8 text-lg py-16" style="direction: rtl;">
+    <div id="notification-container" class="fixed z-2000 px-8 text-lg my-16 py-16" style="direction: rtl;">
       {text()}
       {/* close window entirely */}
       <X size={16} class="text-white/30 cursor-pointer fixed bottom-4 left-4" onClick={() => getCurrentWindow().destroy()} />

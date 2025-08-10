@@ -1,5 +1,5 @@
-use std::path::{Path};
-use std::{fs};
+use std::fs;
+use std::path::Path;
 
 #[tauri::command]
 pub fn read_file(path: String) -> Result<String, String> {

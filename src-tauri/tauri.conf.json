@@ -27,8 +27,7 @@
     "active": true,
     "resources": [
       "data/azkar_massa.json",
-      "data/azkar_sabah.json",
-      "data/azkar_post_prayer.json"
+      "data/azkar_sabah.json"
     ],
     "targets": "all",
     "icon": [

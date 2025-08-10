@@ -1,11 +1,11 @@
 import { onMount } from 'solid-js';
 import { useNavigate } from '@solidjs/router';
 import { createSignal } from 'solid-js';
-import { createTopRightWindow } from '@/utils/windowUtils';
+import { createWindowAtStoredLocation } from '@/utils/windowUtils';
 import { pickRandomZikr, readZikr } from '@/utils/zikrUtils';
 import { getStoreValue, setStoreValue } from '@/utils/store';
 
-export default function useHello() {
+export default function useMain() {
 	const navigate = useNavigate();
 	const [enabled, setEnabled] = createSignal(false);
 
@@ -31,10 +31,10 @@ export default function useHello() {
 			const lineHeight = 24;
 			const padding = 20;
 			const height = Math.max(140, linesCount * lineHeight + padding);
-			await createTopRightWindow(text, height);
+			await createWindowAtStoredLocation(text, height);
 		} catch (err) {
 			console.error('Failed to read zikr:', err);
-			await createTopRightWindow('', 140);
+			await createWindowAtStoredLocation('', 140);
 		}
 	};
 

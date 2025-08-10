@@ -1,5 +1,5 @@
 import { createSignal, onMount, Show } from 'solid-js';
-import { getCurrentWindow } from '@tauri-apps/api/window';
+import { getCurrentWindow, getAllWindows } from '@tauri-apps/api/window';
 import { listen } from '@tauri-apps/api/event';
 
 export default function Titlebar() {
@@ -37,7 +37,11 @@ export default function Titlebar() {
 
     await listen('tauri://maximize', () => setIsMaximized(true));
     await listen('tauri://unmaximize', () => setIsMaximized(false));
-    await listen('tauri://minimize', () => console.log('Window minimized'));
+    // minimize to tray on any minimize event
+    await listen('tauri://minimize', async () => {
+      await appWindow.hide();
+      await appWindow.setSkipTaskbar(true);
+    });
 
     await listen('tauri://resize', async () => {
       const max = await appWindow.isMaximized();
@@ -57,8 +61,19 @@ export default function Titlebar() {
     <Show when={!isHidden()}>
       <div data-tauri-drag-region class="titlebar">
         <Show when={!isFullscreen()}>
-          <button onClick={() => appWindow.minimize()} class="titlebar-button" id="titlebar-minimize">
-            <img src="https://api.iconify.design/mdi:window-minimize.svg" alt="minimize" />
+          <button
+            onClick={async () => {
+              // minimize to tray
+              await appWindow.hide();
+              await appWindow.setSkipTaskbar(true);
+            }}
+            class="titlebar-button"
+            id="titlebar-minimize"
+          >
+            {/* inline minimize icon */}
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-label="minimize">
+              <rect x="5" y="11.5" width="14" height="1.5" fill="currentColor" />
+            </svg>
           </button>
 
           <button
@@ -71,15 +86,33 @@ export default function Titlebar() {
             id="titlebar-maximize"
           >
             <Show when={!isMaximized()}>
-              <img src="https://api.iconify.design/mdi:window-maximize.svg" alt="maximize" />
+              {/* inline maximize icon */}
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-label="maximize">
+                <rect x="6" y="6" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
             </Show>
             <Show when={isMaximized()}>
-              <img src="https://api.iconify.design/mdi:window-restore.svg" alt="restore" />
+              {/* inline restore icon */}
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-label="restore">
+                <rect x="8" y="8" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <rect x="6" y="6" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
             </Show>
           </button>
 
-          <button onClick={() => appWindow.close()} class="titlebar-button" id="titlebar-close">
-            <img src="https://api.iconify.design/mdi:close.svg" alt="close" />
+          <button
+            onClick={async () => {
+              // close all windows
+              const windows = await getAllWindows();
+              await Promise.all(windows.map(w => w.close()));
+            }}
+            class="titlebar-button"
+            id="titlebar-close"
+          >
+            {/* inline close icon */}
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-label="close">
+              <path d="M7 7 L17 17 M17 7 L7 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
           </button>
         </Show>
       </div>
