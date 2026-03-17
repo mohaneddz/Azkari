@@ -5,7 +5,7 @@
   "identifier": "com.azkari.azkari",
   "build": {
     "beforeDevCommand": "pnpm dev",
-    "devUrl": "http://localhost:1420",
+    "devUrl": "http://localhost:9876",
     "beforeBuildCommand": "pnpm build",
     "frontendDist": "../dist"
   },

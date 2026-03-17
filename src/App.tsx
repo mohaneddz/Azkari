@@ -6,7 +6,7 @@ import Titlebar from "@/layout/Titlebar";
 import { routes } from "@/routes/Routes";
 import { getStoreValue } from "@/utils/store";
 import { createWindowAtStoredLocation } from "@/utils/windowUtils";
-import { pickRandomZikr, readZikr } from "@/utils/zikrUtils";
+import { getNextZikr } from "@/utils/zikrUtils";
 
 function App() {
   const [delay, setDelay] = createSignal(0);
@@ -16,8 +16,7 @@ function App() {
 
   const newWindow = async () => {
     try {
-      const azkar = await readZikr();
-      const text = pickRandomZikr(azkar);
+      const text = await getNextZikr();
       const height = Math.max(140, Math.ceil(text.length / 30) * 24 + 50);
       await createWindowAtStoredLocation(text, height);
     } catch {

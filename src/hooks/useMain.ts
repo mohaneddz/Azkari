@@ -2,7 +2,7 @@ import { onMount } from 'solid-js';
 import { useNavigate } from '@solidjs/router';
 import { createSignal } from 'solid-js';
 import { createWindowAtStoredLocation } from '@/utils/windowUtils';
-import { pickRandomZikr, readZikr } from '@/utils/zikrUtils';
+import { getNextZikr } from '@/utils/zikrUtils';
 import { getStoreValue, setStoreValue } from '@/utils/store';
 
 export default function useMain() {
@@ -25,8 +25,7 @@ export default function useMain() {
 
 	const newWindow = async () => {
 		try {
-			const azkar = await readZikr();
-			const text = pickRandomZikr(azkar);
+			const text = await getNextZikr();
 			const linesCount = Math.ceil(text.length / 30);
 			const lineHeight = 24;
 			const padding = 20;

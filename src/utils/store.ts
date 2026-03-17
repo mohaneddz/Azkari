@@ -3,7 +3,7 @@ import { load, Store } from '@tauri-apps/plugin-store';
 let store: Store;
 
 const defaultValues = {
-	autostart: false,
+	autostart: true,
 	location: 'top-right',
 	duration: 10,
 	delay: 45,
