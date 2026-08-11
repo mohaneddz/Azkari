@@ -18,7 +18,7 @@ A lightweight, highly customizable desktop app that occasionally displays Azkar 
 ## Core Features ⚡
 
 * ⏰ **Time-Based Azkar Display:**  
-    Shows different Azkar depending on prayer times and times of day.
+    Shows morning ("sabah") or evening ("massa") Azkar depending on the time of day.
 
 * 🖥️ **Highly Customizable Notifications:**  
     Control location, duration, frequency, and appearance of reminders.
